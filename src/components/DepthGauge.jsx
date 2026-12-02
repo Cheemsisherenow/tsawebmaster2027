@@ -30,7 +30,7 @@ function DepthGauge({ deepest }) {
       <div className="depth-gauge__summary">
         <p className="eyebrow">Deepest layer cleared</p>
         <p className="depth-gauge__value">{summary}</p>
-        <p className="text-muted">Clear every section of a layer's course to descend further.</p>
+        <p className="text-muted">Description</p>
       </div>
     </div>
   )

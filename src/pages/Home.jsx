@@ -60,7 +60,7 @@ function Home() {
         <div className="container free-band__inner">
           <div className="free-band__copy">
             <h2 id="free-title">100% free</h2>
-            <p>No gold required. No paywalls. No credit card. Just the descent.</p>
+            <p>Description</p>
           </div>
           <Placeholder label="PIXEL ART: treasure chest / relic" tone="ink" width="220px" height="160px" />
         </div>

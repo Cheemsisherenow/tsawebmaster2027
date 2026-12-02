@@ -78,7 +78,7 @@ function BountyBoard() {
         <div className="section-heading">
           <p className="eyebrow">Delvers' guild board</p>
           <h2 id="bounty-board-heading">Why delve into AI?</h2>
-          <p>Requests from the guild. The deeper you go, the greater the relic.</p>
+          <p>Subtitle</p>
         </div>
 
         <div className="guild-board">

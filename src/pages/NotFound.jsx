@@ -6,7 +6,7 @@ function NotFound() {
       artLabel="PIXEL ART: delver falling into darkness"
       eyebrow="404"
       title="You fell too deep."
-      message="This layer doesn't exist."
+      message="Description"
       actionLabel="Climb back up"
       actionTo="/"
     />

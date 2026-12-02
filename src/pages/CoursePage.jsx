@@ -143,7 +143,7 @@ function CourseRoute() {
         artLabel="PIXEL ART: chained door of a sealed layer"
         eyebrow={found ? `Layer ${found.layer.number} · ${found.layer.name}` : 'Uncharted'}
         title="This layer is sealed"
-        message="No delver has explored this layer yet."
+        message="Description"
         actionLabel="Back to the abyss"
         actionTo="/layers"
       />

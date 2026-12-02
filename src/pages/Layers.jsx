@@ -61,7 +61,7 @@ function Layers() {
         <div className="container abyss-hero__inner">
           <p className="eyebrow">From the surface down</p>
           <h1 id="abyss-title">The abyss</h1>
-          <p className="abyss-hero__sub">Seven layers deep. Each one harder than the last.</p>
+          <p className="abyss-hero__sub">Subtitle</p>
         </div>
       </section>
 
