@@ -1,0 +1,54 @@
+.depth-gauge {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.depth-gauge__shaft {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px;
+  background: var(--bg-dark);
+  border: var(--border-thin) solid var(--border);
+}
+
+.depth-gauge__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.depth-gauge__seg {
+  width: 26px;
+  height: 14px;
+  background: var(--shadow);
+  border: var(--border-thin) solid var(--border);
+}
+
+.depth-gauge__row.is-reached .depth-gauge__seg {
+  background: var(--torch);
+  border-color: var(--shadow);
+}
+
+.depth-gauge__row.is-current .depth-gauge__seg {
+  box-shadow: 0 0 0 2px var(--torch-glow);
+}
+
+.depth-gauge__name {
+  min-width: 4.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.45rem;
+  color: var(--muted);
+}
+
+.depth-gauge__row.is-current .depth-gauge__name {
+  color: var(--torch);
+}
+
+.depth-gauge__value {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--text);
+}

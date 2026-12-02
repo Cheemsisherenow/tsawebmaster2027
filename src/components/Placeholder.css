@@ -1,0 +1,36 @@
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-height: 64px;
+  padding: 0.4rem;
+  overflow: hidden;
+  background: var(--bg-dark);
+  border: var(--border-thin) dashed var(--muted);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.placeholder--ghost {
+  background: transparent;
+}
+
+.placeholder--ink {
+  background: transparent;
+  border-color: var(--bg-dark);
+  color: var(--bg-dark);
+}
+
+.placeholder--corner {
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.placeholder__label {
+  padding: 0 0.25rem;
+}

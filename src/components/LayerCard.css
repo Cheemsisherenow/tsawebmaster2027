@@ -1,0 +1,218 @@
+.door-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--card);
+  border: 5px solid var(--border);
+  box-shadow: var(--pixel-shadow);
+  transition: transform 120ms steps(2), box-shadow 120ms steps(2);
+}
+
+/* -- stone archway ----------------------------------------------------- */
+
+.door-card__arch {
+  position: relative;
+  padding: 2.7rem 2.6rem 0;
+  border-bottom: var(--border-thick) solid var(--border);
+}
+
+.door-card__plaque {
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 0.35rem 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 0.52rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--bg-dark);
+  border: var(--border-thin) solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--shadow);
+}
+
+/* Stepped pixel arch, shared by the stone frame and the dark doorway. */
+.door-card__frame,
+.door-card__doorway {
+  clip-path: polygon(
+    0 36px, 8px 36px, 8px 20px, 18px 20px, 18px 10px, 32px 10px, 32px 0,
+    calc(100% - 32px) 0, calc(100% - 32px) 10px, calc(100% - 18px) 10px,
+    calc(100% - 18px) 20px, calc(100% - 8px) 20px, calc(100% - 8px) 36px,
+    100% 36px, 100% 100%, 0 100%
+  );
+}
+
+.door-card__frame {
+  padding: 5px 5px 0;
+  background: var(--border);
+}
+
+.door-card__doorway {
+  position: relative;
+  height: 170px;
+  padding: 2.1rem 0.6rem 0.6rem;
+  background: var(--shadow);
+  transition: box-shadow 150ms steps(3);
+}
+
+.door-card__door-art {
+  height: 100%;
+  font-size: 0.85rem;
+}
+
+/* -- torch sconces ------------------------------------------------------ */
+
+.door-card__sconce {
+  position: absolute;
+  top: 6.4rem;
+  width: 12px;
+  height: 20px;
+  background: var(--border);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.door-card__sconce::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -3px;
+  right: -3px;
+  height: 4px;
+  background: var(--muted);
+}
+
+.door-card__sconce--left { left: 0.85rem; }
+.door-card__sconce--right { right: 0.85rem; }
+
+.door-card__flame {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  width: 8px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: var(--torch-glow);
+  box-shadow: 0 0 0 2px var(--torch);
+  animation: torch-flicker 0.8s steps(4) infinite;
+}
+
+.door-card__sconce--right .door-card__flame {
+  animation-delay: -0.35s;
+}
+
+@keyframes torch-flicker {
+  0% { height: 12px; }
+  25% { height: 9px; }
+  50% { height: 14px; }
+  75% { height: 10px; }
+  100% { height: 12px; }
+}
+
+/* -- body ------------------------------------------------------------- */
+
+.door-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem 1.3rem;
+}
+
+.door-card__title {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--torch);
+}
+
+.door-card__desc {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.door-card__danger {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 0.48rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.door-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.door-card__xp {
+  font-family: var(--font-heading);
+  font-size: 0.58rem;
+  color: var(--torch);
+}
+
+.door-card__enter {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* The Enter link covers the whole card so the door itself is clickable. */
+.door-card__enter::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+/* -- hover: card lifts, warm glow in the doorway ---------------------- */
+
+.door-card:hover,
+.door-card:focus-within {
+  transform: translate(-3px, -4px);
+  box-shadow: 7px 8px 0 var(--shadow);
+}
+
+.door-card:hover .door-card__doorway,
+.door-card:focus-within .door-card__doorway {
+  box-shadow: inset 0 0 28px 6px rgba(240, 168, 48, 0.45);
+}
+
+/* -- final depth: thicker frame, glowing cracks ----------------------- */
+
+.door-card--final {
+  border-width: 8px;
+}
+
+.door-card--final .door-card__frame {
+  padding: 9px 9px 0;
+}
+
+.door-card--final .door-card__plaque {
+  color: var(--torch);
+  border-color: var(--torch);
+}
+
+.door-card__cracks span {
+  position: absolute;
+  width: 3px;
+  background: var(--torch);
+  box-shadow: 0 0 6px 1px rgba(240, 168, 48, 0.6);
+  opacity: 0.15;
+  animation: crack-pulse 2.4s steps(6) infinite alternate;
+}
+
+.door-card__cracks span:nth-child(1) { left: 0.9rem; top: 2.2rem; height: 26px; transform: rotate(18deg); }
+.door-card__cracks span:nth-child(2) { right: 1rem; top: 3rem; height: 34px; transform: rotate(-14deg); animation-delay: -0.8s; }
+.door-card__cracks span:nth-child(3) { left: 1.3rem; top: 9.6rem; height: 22px; transform: rotate(-24deg); animation-delay: -1.4s; }
+.door-card__cracks span:nth-child(4) { right: 1.4rem; top: 10rem; height: 28px; transform: rotate(20deg); animation-delay: -2s; }
+
+@keyframes crack-pulse {
+  from { opacity: 0.12; }
+  to { opacity: 0.7; }
+}

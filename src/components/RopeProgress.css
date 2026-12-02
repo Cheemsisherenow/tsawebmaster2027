@@ -1,0 +1,44 @@
+.rope {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.rope__label {
+  font-family: var(--font-heading);
+  font-size: 0.52rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.rope__track {
+  position: relative;
+  flex: 1;
+  width: 12px;
+  min-height: 180px;
+  background: repeating-linear-gradient(to bottom, var(--border) 0 8px, var(--bg-dark) 8px 12px);
+  border: var(--border-thin) solid var(--shadow);
+}
+
+.rope__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: repeating-linear-gradient(to bottom, var(--torch) 0 8px, var(--torch-glow) 8px 12px);
+  transition: height 0.4s steps(8);
+}
+
+.rope__climber {
+  position: absolute;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  background: var(--card);
+  border: 3px solid var(--torch);
+  box-shadow: 2px 2px 0 var(--shadow);
+  transition: top 0.4s steps(8);
+}

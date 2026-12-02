@@ -1,0 +1,23 @@
+.dead-end {
+  padding: var(--space-xl) 0;
+  background: var(--bg-dark);
+}
+
+.dead-end__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.dead-end__inner h1 {
+  margin-top: var(--space-sm);
+}
+
+.dead-end__message {
+  max-width: 520px;
+  margin-bottom: var(--space-md);
+  font-size: 1.4rem;
+  color: var(--muted);
+}

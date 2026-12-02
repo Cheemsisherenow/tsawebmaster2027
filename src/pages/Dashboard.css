@@ -1,0 +1,270 @@
+.dashboard {
+  padding-bottom: var(--space-xl);
+}
+
+.dashboard__header {
+  padding: var(--space-lg) 0;
+  margin-bottom: var(--space-lg);
+  background: var(--bg-dark);
+  border-bottom: var(--border-thick) solid var(--border);
+}
+
+.dashboard__header h1 {
+  margin: 0;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.dash-span-2 {
+  grid-column: 1 / -1;
+}
+
+/* -- profile ------------------------------------------------------------ */
+
+.profile {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+.profile .profile__avatar {
+  flex-shrink: 0;
+}
+
+.profile__name {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.profile__bio {
+  margin: 0.9rem 0 0.4rem;
+}
+
+.profile-edit__avatars {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.avatar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.avatar-choice {
+  width: 88px;
+  padding: 3px;
+  background: transparent;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+.avatar-choice.is-selected {
+  border-color: var(--torch);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font-size: 1.25rem;
+  color: var(--text);
+  background: var(--bg-dark);
+  border: var(--border-thin) solid var(--border);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* -- level & xp ------------------------------------------------------- */
+
+.level-big {
+  margin-bottom: 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--torch);
+}
+
+.xp-next {
+  margin: 0.75rem 0 1.25rem;
+  color: var(--muted);
+}
+
+/* -- ranks -------------------------------------------------------------- */
+
+.rank-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.rank-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  text-align: center;
+  background: var(--bg-dark);
+  border: 3px solid var(--border);
+}
+
+.rank-item.is-current {
+  border-color: var(--torch);
+}
+
+.rank-item__name {
+  margin-top: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  color: var(--torch);
+}
+
+.rank-item__req,
+.rank-item__status {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.rank-item.is-locked {
+  opacity: 0.45;
+}
+
+.rank-item.is-locked .rank-item__name {
+  color: var(--muted);
+}
+
+/* -- relics ------------------------------------------------------------- */
+
+.relic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.relic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  text-align: center;
+  background: var(--bg-dark);
+  border: 3px solid var(--torch);
+}
+
+.relic__name {
+  margin: 0.4rem 0 0;
+  font-size: 0.6rem;
+  color: var(--torch);
+}
+
+.relic__desc {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.relic__status {
+  margin-top: auto;
+  font-family: var(--font-heading);
+  font-size: 0.45rem;
+  text-transform: uppercase;
+  color: var(--torch);
+}
+
+.relic.is-locked {
+  border-color: var(--border);
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.relic.is-locked .relic__name,
+.relic.is-locked .relic__status {
+  color: var(--muted);
+}
+
+/* -- course progress & stats ------------------------------------------- */
+
+.course-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.course-progress__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  text-align: center;
+}
+
+.stats div {
+  padding: 1rem 0.5rem;
+  background: var(--bg-dark);
+  border: 3px solid var(--border);
+}
+
+.stats dt {
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--torch);
+}
+
+@media (max-width: 860px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .profile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

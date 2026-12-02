@@ -1,0 +1,107 @@
+/* -- 1. hero ----------------------------------------------------------- */
+
+.hero {
+  padding: var(--space-xl) 0;
+  background: var(--bg-dark);
+  border-bottom: var(--border-thick) solid var(--border);
+}
+
+.hero__inner {
+  max-width: 640px;
+  text-align: center;
+}
+
+.hero__subhead {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+
+.hero__inner .btn {
+  margin-top: var(--space-sm);
+}
+
+/* -- 2. how it works ---------------------------------------------------- */
+
+#how-it-works .section-heading {
+  margin-bottom: var(--space-lg);
+}
+
+/* -- 3. layers preview ----------------------------------------------- */
+
+.layers-preview__counter {
+  font-size: 1.4rem;
+}
+
+.layers-preview__count {
+  margin-right: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--torch);
+}
+
+.door-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.layers-preview__more {
+  margin-top: var(--space-lg);
+  text-align: center;
+}
+
+/* -- 4. free band ------------------------------------------------------ */
+
+.free-band {
+  padding: var(--space-lg) 0;
+  color: var(--bg-dark);
+  background: var(--torch);
+  border-top: var(--border-thick) solid var(--shadow);
+  border-bottom: var(--border-thick) solid var(--shadow);
+}
+
+.free-band__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.free-band h2 {
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+  color: var(--bg-dark);
+}
+
+.free-band p {
+  max-width: 540px;
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.free-band :focus-visible {
+  outline-color: var(--bg-dark);
+}
+
+/* -- 5. join ------------------------------------------------------------ */
+
+.join__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.join__inner h2 {
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 700px) {
+  .free-band__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
